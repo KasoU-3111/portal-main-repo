@@ -7,13 +7,13 @@ export const ADMIN_USER = {
   name: "Administrator",
   role: "System Administrator",
   organization: "Name-IBD-Portal",
-  email: "admin@gmail.com",
+  email: "admin@meridian.health",
   initials: "AD",
 };
 
 export const DEMO_CREDENTIALS = {
-  email: "admin@gmail.com",
-  password: "1234",
+  email: "admin@meridian.health",
+  password: "prototype",
 };
 
 export type Priority = "High" | "Medium" | "Low";

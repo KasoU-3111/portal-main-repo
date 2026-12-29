@@ -7,8 +7,8 @@
 // ============================================================
 
 export const DEMO_CREDENTIALS = {
-  email: "aarav.sharma@meridian.health",
-  password: "patient123",
+  email: "patient@meridian.health",
+  password: "prototype",
 };
 
 // ============================================================

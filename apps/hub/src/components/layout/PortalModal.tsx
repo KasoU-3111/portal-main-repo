@@ -132,6 +132,7 @@ export const PortalModal: React.FC<Props> = ({ isOpen, onClose }) => {
           </div>
           
           <button
+            type="button"
             onClick={handleClose}
             className="group flex size-8 shrink-0 items-center justify-center rounded-lg border border-line/60 bg-paper-2 text-ink/60 hover:border-line hover:bg-paper hover:text-ink transition-all cursor-pointer"
             aria-label="Close portal modal"
@@ -150,6 +151,7 @@ export const PortalModal: React.FC<Props> = ({ isOpen, onClose }) => {
               <button
                 key={item.role}
                 type="button"
+                aria-pressed={isSelected}
                 className={`group relative h-full min-h-[140px] rounded-xl p-4 text-left border transition-all duration-200 flex flex-col justify-between cursor-pointer focus:outline-none focus:ring-2 focus:ring-accent/50 ${
                   isSelected
                     ? "border-accent bg-accent/10 shadow-sm"
@@ -228,6 +230,7 @@ export const PortalModal: React.FC<Props> = ({ isOpen, onClose }) => {
           </span>
 
           <button
+            type="button"
             onClick={handleClose}
             className="rounded-lg bg-ink px-4 py-2 text-xs font-medium text-paper hover:bg-ink/90 transition-colors cursor-pointer"
           >

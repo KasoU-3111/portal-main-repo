@@ -78,6 +78,11 @@ export const doctor = {
   initials: "AM",
 };
 
+export const DEMO_CREDENTIALS = {
+  email: "doctor@meridian.health",
+  password: "prototype",
+};
+
 const vitals = (crpSeries: number[], baseWeight: number, hr: number): VitalPoint[] =>
   ["Jan", "Feb", "Mar", "Apr", "May", "Jun"].map((month, i) => ({
     month,

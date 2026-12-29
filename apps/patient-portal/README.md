@@ -46,10 +46,10 @@ Password
 Demo credentials:
 
 Email:
-patient@gmail.com
+patient@meridian.health
 
 Password:
-1234
+prototype
 
 Add:
 
@@ -61,8 +61,8 @@ Prototype / Demo Environment
 
 When the correct credentials are entered:
 
-patient@gmail.com
-1234
+patient@meridian.health
+prototype
 
 redirect to:
 
@@ -581,8 +581,8 @@ Patient Login
 
 ↓
 
-patient@gmail.com
-1234
+patient@meridian.health
+prototype
 
 ↓
 

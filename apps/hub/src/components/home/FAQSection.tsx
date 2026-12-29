@@ -20,8 +20,11 @@ export const FAQSection: React.FC = () => {
             return (
               <div key={faq.question} className="py-4">
                 <button
+                  type="button"
                   onClick={() => toggle(idx)}
-                  className="flex w-full items-center justify-between text-left font-display text-[16px] text-ink hover:text-accent transition-colors"
+                  aria-expanded={isOpen}
+                  aria-controls={`faq-answer-${idx}`}
+                  className="flex w-full items-center justify-between text-left font-display text-[16px] text-ink hover:text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 transition-colors"
                 >
                   <span>{faq.question}</span>
                   <ChevronDown
@@ -30,11 +33,13 @@ export const FAQSection: React.FC = () => {
                     }`}
                   />
                 </button>
-                {isOpen && (
-                  <div className="mt-2 max-w-[58ch] text-[13px] leading-relaxed text-ink/70 animate-in fade-in duration-150">
-                    {faq.answer}
-                  </div>
-                )}
+                <div
+                  id={`faq-answer-${idx}`}
+                  hidden={!isOpen}
+                  className="mt-2 max-w-[58ch] text-[13px] leading-relaxed text-ink/70 animate-in fade-in duration-150"
+                >
+                  {faq.answer}
+                </div>
               </div>
             );
           })}

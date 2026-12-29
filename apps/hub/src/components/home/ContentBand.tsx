@@ -41,8 +41,8 @@ export const ContentBand: React.FC<Props> = ({
           <p className={`mt-4 max-w-[49ch] text-sm leading-relaxed ${dark ? "text-paper/65" : "text-ink/60"}`}>
             {description}
           </p>
-          <a
-            href="#tree"
+          <Link
+            to="/#tree"
             className={`mt-6 inline-flex items-center gap-2 rounded-md px-4 py-2 text-xs font-medium transition-colors ${
               dark
                 ? "border border-paper/20 bg-transparent text-paper hover:bg-paper/10"
@@ -50,7 +50,7 @@ export const ContentBand: React.FC<Props> = ({
             }`}
           >
             {action} <ArrowRight className="size-3" />
-          </a>
+          </Link>
         </div>
         <div className="grid gap-2 sm:grid-cols-2 lg:col-span-7">
           {topics.map((topic, index) => {
@@ -58,29 +58,34 @@ export const ContentBand: React.FC<Props> = ({
             const label = isObject ? (topic as TopicItem).label : (topic as string);
             const slug = isObject ? (topic as TopicItem).slug : undefined;
             
-            const Wrapper = slug ? Link : "div";
-
-            return (
-              <Wrapper
-                key={label}
-                to={slug ? `${baseRoute}${slug}` : ""}
-                className={`group flex items-center gap-3 border-b py-3 text-sm transition-colors ${
-                  dark 
-                    ? "border-paper/10 text-paper/80 hover:text-paper" 
-                    : "border-line text-ink/75 hover:text-ink"
-                }`}
-              >
+            const className = `group flex items-center gap-3 border-b py-3 text-sm transition-colors ${
+              dark
+                ? "border-paper/10 text-paper/80 hover:text-paper"
+                : "border-line text-ink/75 hover:text-ink"
+            }`;
+            const content = (
+              <>
                 <span className={`font-mono text-[10px] ${dark ? "text-accent-2" : "text-accent"}`}>
                   {String(index + 1).padStart(2, "0")}
                 </span>
                 <span>{label}</span>
-                
-                <ChevronRight 
+
+                <ChevronRight
                   className={`ml-auto size-3 opacity-40 transition-transform duration-200 ${
                     slug ? "group-hover:translate-x-1 group-hover:opacity-100" : ""
-                  }`} 
+                  }`}
                 />
-              </Wrapper>
+              </>
+            );
+
+            return slug ? (
+              <Link key={label} to={`${baseRoute}${slug}`} className={className}>
+                {content}
+              </Link>
+            ) : (
+              <div key={label} className={className}>
+                {content}
+              </div>
             );
           })}
         </div>

@@ -2,10 +2,13 @@
 
 
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
+import { useState, type FormEvent } from "react";
 import { Shield, Lock, Activity } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import { DEMO_CREDENTIALS } from "@/lib/mock-data";
+import { signIn } from "@/lib/admin-auth";
 
 const title = "MERIDIAN IBD — Admin Sign In";
 const description =
@@ -25,9 +28,21 @@ export const Route = createFileRoute("/login")({
 
 function AdminLoginPage() {
   const navigate = useNavigate();
+  const [error, setError] = useState<string | null>(null);
 
-  const handleLogin = (e: React.FormEvent) => {
+  const handleLogin = (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
+
+    const formData = new FormData(e.currentTarget);
+    const email = String(formData.get("email") ?? "");
+    const password = String(formData.get("password") ?? "");
+
+    if (!signIn(email, password)) {
+      setError("Incorrect email or password. Please check your credentials and try again.");
+      return;
+    }
+
+    setError(null);
     navigate({ to: "/admin/dashboard" });
   };
 
@@ -88,7 +103,9 @@ function AdminLoginPage() {
               <Input
                 id="admin-email"
                 type="email"
-                defaultValue="admin@meridian.health"
+                name="email"
+                autoComplete="username"
+                defaultValue={DEMO_CREDENTIALS.email}
                 className="h-10 bg-white border-[#D8E2E1] text-[#01292D] placeholder:text-[#A8C2C0] focus-visible:ring-[#176F66] shadow-xs"
               />
             </div>
@@ -100,10 +117,18 @@ function AdminLoginPage() {
               <Input
                 id="admin-password"
                 type="password"
-                defaultValue="prototype"
+                name="password"
+                autoComplete="current-password"
+                defaultValue={DEMO_CREDENTIALS.password}
                 className="h-10 bg-white border-[#D8E2E1] text-[#01292D] placeholder:text-[#A8C2C0] focus-visible:ring-[#176F66] shadow-xs"
               />
             </div>
+
+            {error && (
+              <p role="alert" className="text-sm text-red-700">
+                {error}
+              </p>
+            )}
 
             <Button
               type="submit"

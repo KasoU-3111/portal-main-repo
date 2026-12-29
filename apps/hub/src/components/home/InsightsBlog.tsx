@@ -1,5 +1,6 @@
 import React from "react";
 import { ArrowRight } from "lucide-react";
+import { Link } from "react-router-dom";
 import { INSIGHT_ARTICLES } from "../../data/mockData";
 import { SectionHeading } from "../ui/SectionHeading";
 
@@ -16,9 +17,9 @@ export const InsightsBlog: React.FC = () => {
               <p className="mt-3 text-[13px] leading-relaxed text-ink/60">{article.description}</p>
               <div className="mt-4 flex items-center justify-between text-[12px] text-mist">
                 <span>{article.readTime}</span>
-                <button className="inline-flex items-center gap-1 font-medium text-ink hover:text-accent transition-colors">
+                <Link to={article.href} className="inline-flex items-center gap-1 font-medium text-ink hover:text-accent transition-colors">
                   Read more <ArrowRight className="size-3" />
-                </button>
+                </Link>
               </div>
             </article>
           ))}

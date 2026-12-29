@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { ArrowRight, Stethoscope } from "lucide-react";
+import { Stethoscope } from "lucide-react";
 import { SPECIALISTS } from "../../data/mockData";
 
 export const SpecialistDirectory: React.FC = () => {
@@ -24,7 +24,9 @@ export const SpecialistDirectory: React.FC = () => {
             {["All", "Crohn's", "Colitis", "Research"].map((filter) => (
               <button
                 key={filter}
-                className={`px-3 py-1.5 rounded-md text-xs font-medium transition-colors ${
+                type="button"
+                aria-pressed={specialistFilter === filter}
+                className={`px-3 py-1.5 rounded-md text-xs font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 ${
                   specialistFilter === filter
                     ? "bg-ink text-paper"
                     : "border border-line bg-paper-2 text-ink/70 hover:text-ink"
@@ -51,9 +53,9 @@ export const SpecialistDirectory: React.FC = () => {
               <p className="mt-4 text-[12px] font-medium text-accent">{doc.expertise}</p>
               <p className="mt-2 text-[13px] text-ink/60">{doc.location}</p>
               <p className="mt-3 border-t border-line pt-3 text-[12px] leading-relaxed text-ink/60">Focus: {doc.focus}</p>
-              <button className="mt-3 inline-flex items-center gap-1 text-xs font-semibold text-ink hover:text-accent transition-colors">
-                View profile <ArrowRight className="size-3" />
-              </button>
+              <p className="mt-3 text-xs font-semibold text-ink/60">
+                Fictional sample profile · no booking available
+              </p>
             </article>
           ))}
         </div>

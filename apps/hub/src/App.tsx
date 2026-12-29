@@ -1,5 +1,5 @@
-import React, { useState } from "react";
-import { BrowserRouter as Router, Routes, Route, useNavigate } from "react-router-dom";
+import React, { useEffect, useState } from "react";
+import { BrowserRouter as Router, Navigate, Routes, Route, useLocation, useNavigate } from "react-router-dom";
 import { Navbar } from "./components/layout/Navbar";
 import { Footer } from "./components/layout/Footer";
 import { PortalModal } from "./components/layout/PortalModal";
@@ -17,6 +17,18 @@ import { LivingArticlePage } from "./pages/living/LivingArticlePage";
 const AppRoutes: React.FC = () => {
   const [portalOpen, setPortalOpen] = useState(false);
   const navigate = useNavigate();
+  const location = useLocation();
+
+  useEffect(() => {
+    if (location.hash) {
+      const frame = window.requestAnimationFrame(() => {
+        document.querySelector(location.hash)?.scrollIntoView({ behavior: "smooth" });
+      });
+      return () => window.cancelAnimationFrame(frame);
+    }
+
+    window.scrollTo(0, 0);
+  }, [location.pathname, location.hash]);
 
   // Handler that opens the standalone /login page or fallback modal
   const handleOpenPortal = () => {
@@ -41,6 +53,7 @@ const AppRoutes: React.FC = () => {
           <Route path="/treatment/:slug" element={<TreatmentArticlePage />} />
           <Route path="/understanding/:slug" element={<UnderstandingArticlePage />} />
           <Route path="/living/:slug" element={<LivingArticlePage />} />
+          <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
       </main>
 

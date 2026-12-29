@@ -13,6 +13,7 @@ import type {
   ResearchItem,
   ResourceItem,
   SpecialistItem,
+  Article,
 } from "../types";
 
 export const START_PATHS: PathItem[] = [
@@ -20,37 +21,37 @@ export const START_PATHS: PathItem[] = [
     number: "01",
     title: "I'm new to IBD",
     description: "Start with the fundamentals and understand what IBD means.",
-    href: "#understanding",
+    href: "/understanding",
   },
   {
     number: "02",
     title: "I'm experiencing symptoms",
     description: "Learn about common symptoms, warning signs, and what to ask next.",
-    href: "#symptoms",
+    href: "/understanding#symptoms",
   },
   {
     number: "03",
     title: "I want to understand my diagnosis",
     description: "Explore the tests and conversations that shape an IBD diagnosis.",
-    href: "#symptoms",
+    href: "/understanding#symptoms",
   },
   {
     number: "04",
     title: "I want to learn about treatment",
     description: "Compare treatment approaches, monitoring, remission, and flare management.",
-    href: "#treatment",
+    href: "/management#treatment-overview",
   },
   {
     number: "05",
     title: "I want the latest research",
     description: "Explore sample research papers, case studies, and emerging developments.",
-    href: "#research",
+    href: "/research",
   },
   {
     number: "06",
     title: "I want to find a specialist",
     description: "Browse fictional specialist profiles with IBD experience.",
-    href: "#specialists",
+    href: "/specialists",
   },
 ];
 
@@ -154,24 +155,28 @@ export const RESEARCH_ITEMS: ResearchItem[] = [
     title: "New approaches to IBD disease monitoring",
     description: "A fictional summary of how biomarkers may help care teams follow inflammation over time.",
     date: "12 Sep 2025",
+    href: "/treatment/monitoring",
   },
   {
     category: "Clinical study",
     title: "Understanding treatment response in Crohn's disease",
     description: "A sample look at why two people can respond differently to the same treatment plan.",
     date: "28 Aug 2025",
+    href: "/treatment/biologics",
   },
   {
     category: "Emerging treatment",
     title: "Emerging therapies in ulcerative colitis",
     description: "A calm introduction to early-stage ideas being explored in future care.",
     date: "04 Aug 2025",
+    href: "/treatment/medications",
   },
   {
     category: "New technology",
     title: "Advances in personalized IBD care",
     description: "How better information could support more precise conversations between patients and clinicians.",
     date: "19 Jul 2025",
+    href: "/treatment/monitoring",
   },
 ];
 
@@ -180,16 +185,19 @@ export const CASE_STUDIES = [
     num: "01",
     title: "Understanding a Crohn's disease diagnosis",
     description: "An educational sample showing how a story could connect symptoms, questions, decisions, and follow-up.",
+    href: "/understanding/crohns-disease",
   },
   {
     num: "02",
     title: "Managing a moderate ulcerative colitis flare",
     description: "An educational sample showing how a story could connect symptoms, questions, decisions, and follow-up.",
+    href: "/understanding/ulcerative-colitis",
   },
   {
     num: "03",
     title: "Following treatment response over time",
     description: "An educational sample showing how a story could connect symptoms, questions, decisions, and follow-up.",
+    href: "/treatment/monitoring",
   },
 ];
 
@@ -199,18 +207,21 @@ export const INSIGHT_ARTICLES: InsightArticle[] = [
     title: "IBD vs IBS: understanding the difference",
     description: "A concise, readable introduction designed to help you ask better questions and find the next useful topic.",
     readTime: "6 min read",
+    href: "/understanding/what-is-ibd",
   },
   {
     category: "Diagnosis",
     title: "What happens during an IBD diagnosis?",
     description: "A concise, readable introduction designed to help you ask better questions and find the next useful topic.",
     readTime: "8 min read",
+    href: "/understanding/what-is-ibd",
   },
   {
     category: "Living with IBD",
     title: "Understanding flares and remission",
     description: "A concise, readable introduction designed to help you ask better questions and find the next useful topic.",
     readTime: "10 min read",
+    href: "/treatment/flare-and-remission",
   },
 ];
 
@@ -270,7 +281,7 @@ export const FAQS = [
   },
 ];
 
-export const ARTICLE_DATABASE: Record<string, any> = {
+export const ARTICLE_DATABASE: Record<string, Article> = {
   // TREATMENT ENTRIES
   "treatment-goals": {
     title: "Treatment Goals & Remission Targets",

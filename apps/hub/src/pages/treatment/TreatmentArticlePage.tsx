@@ -50,7 +50,7 @@ export const TreatmentArticlePage: React.FC = () => {
               <div className="mt-6 flex flex-wrap items-center gap-4 text-xs font-medium text-mist">
                 <div className="flex items-center gap-1.5"><Clock className="size-3.5" /> {data.readTime}</div>
                 <div className="flex items-center gap-1.5"><Calendar className="size-3.5" /> {data.date}</div>
-                <div className="flex items-center gap-1.5"><FileText className="size-3.5" /> Peer Reviewed</div>
+                <div className="flex items-center gap-1.5"><FileText className="size-3.5" /> Educational sample</div>
               </div>
 
               <p className="mt-8 text-lg leading-relaxed text-ink/80 font-medium max-w-[45ch]">

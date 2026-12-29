@@ -52,10 +52,10 @@ Password
 Demo credentials:
 
 Email:
-admin@gmail.com
+admin@meridian.health
 
 Password:
-1234
+prototype
 
 Button:
 
@@ -67,8 +67,8 @@ Prototype / Demo Environment
 
 When the correct credentials are entered:
 
-admin@gmail.com
-1234
+admin@meridian.health
+prototype
 
 redirect to:
 
@@ -724,8 +724,8 @@ Admin Login
 
 ↓
 
-admin@gmail.com
-1234
+admin@meridian.health
+prototype
 
 ↓
 

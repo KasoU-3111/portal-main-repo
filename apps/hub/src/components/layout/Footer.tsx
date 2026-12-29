@@ -60,6 +60,7 @@ export const Footer: React.FC<Props> = ({ onOpenPortal }) => {
             <ul className="space-y-2 text-xs">
               <li>
                 <button 
+                  type="button"
                   onClick={onOpenPortal}
                   className="text-paper/90 hover:text-accent-2 transition-colors text-left cursor-pointer"
                 >

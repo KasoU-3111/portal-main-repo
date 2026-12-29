@@ -1,5 +1,6 @@
 import React, { useState } from "react";
 import { AlertCircle, Apple, Check, ShieldAlert, Sparkles } from "lucide-react";
+import { Link } from "react-router-dom";
 
 export const DietAndLifestyle: React.FC = () => {
   const [phase, setPhase] = useState<"flare" | "remission">("flare");
@@ -24,8 +25,10 @@ export const DietAndLifestyle: React.FC = () => {
           {/* Phase Toggle */}
           <div className="inline-flex rounded-lg bg-paper-2 p-1.5 ring-1 ring-ink/10">
             <button
+              type="button"
+              aria-pressed={phase === "flare"}
               onClick={() => setPhase("flare")}
-              className={`px-4 py-2 text-xs font-semibold rounded-md transition-all flex items-center gap-1.5 ${
+              className={`px-4 py-2 text-xs font-semibold rounded-md transition-all flex items-center gap-1.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 ${
                 phase === "flare"
                   ? "bg-accent text-paper shadow-sm"
                   : "text-ink/60 hover:text-ink"
@@ -34,8 +37,10 @@ export const DietAndLifestyle: React.FC = () => {
               <ShieldAlert className="size-3.5" /> Active Flare Protocol
             </button>
             <button
+              type="button"
+              aria-pressed={phase === "remission"}
               onClick={() => setPhase("remission")}
-              className={`px-4 py-2 text-xs font-semibold rounded-md transition-all flex items-center gap-1.5 ${
+              className={`px-4 py-2 text-xs font-semibold rounded-md transition-all flex items-center gap-1.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 ${
                 phase === "remission"
                   ? "bg-accent text-paper shadow-sm"
                   : "text-ink/60 hover:text-ink"
@@ -122,7 +127,7 @@ export const DietAndLifestyle: React.FC = () => {
         {/* Clinical Disclaimer */}
         <div className="mt-8 rounded-lg bg-paper-2 p-4 text-xs text-ink/60 border border-line flex items-center justify-between flex-wrap gap-2">
           <span>* Nutritional guidance varies widely per individual stricture presence or ileal surgery history. Consult a GI-certified dietitian.</span>
-          <a href="#specialists" className="text-accent font-semibold hover:underline">Find Clinical Dietitians →</a>
+          <Link to="/specialists" className="text-accent font-semibold hover:underline">Find Clinical Dietitians →</Link>
         </div>
 
       </div>

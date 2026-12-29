@@ -1,8 +1,10 @@
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
+import { useState, type FormEvent } from "react";
 import { Activity, Lock, ShieldCheck } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import { DEMO_CREDENTIALS } from "@/lib/mock-data";
 
 const title = "MERIDIAN IBD — Clinician Sign In";
 const description =
@@ -22,6 +24,24 @@ export const Route = createFileRoute("/")({
 
 function LoginPage() {
   const navigate = useNavigate();
+  const [email, setEmail] = useState(DEMO_CREDENTIALS.email);
+  const [password, setPassword] = useState(DEMO_CREDENTIALS.password);
+  const [error, setError] = useState<string | null>(null);
+
+  function handleSubmit(e: FormEvent<HTMLFormElement>) {
+    e.preventDefault();
+
+    if (
+      email.trim().toLowerCase() !== DEMO_CREDENTIALS.email ||
+      password !== DEMO_CREDENTIALS.password
+    ) {
+      setError("Incorrect email or password. Please check your credentials and try again.");
+      return;
+    }
+
+    setError(null);
+    navigate({ to: "/doctor/dashboard" });
+  }
 
   return (
     <main className="grid min-h-screen lg:grid-cols-2 bg-[#F8F6F0]">
@@ -73,15 +93,12 @@ function LoginPage() {
 
           <h2 className="text-3xl font-bold tracking-tight text-[#01292D]">Clinician sign in</h2>
           <p className="mt-2 text-sm text-[#5B7573]">
-            Use any credentials to enter the prototype.
+            Sign in using the demo credentials provided below.
           </p>
 
           <form
             className="mt-8 space-y-6"
-            onSubmit={(e) => {
-              e.preventDefault();
-              navigate({ to: "/doctor/dashboard" });
-            }}
+            onSubmit={handleSubmit}
             noValidate
           >
             <div className="space-y-2">
@@ -90,8 +107,15 @@ function LoginPage() {
               </Label>
               <Input
                 id="email"
+                name="email"
                 type="email"
-                defaultValue="dr.mehta@meridian.health"
+                autoComplete="username"
+                value={email}
+                onChange={(e) => {
+                  setEmail(e.target.value);
+                  setError(null);
+                }}
+                required
                 className="h-10 bg-white border-[#D8E2E1] text-[#01292D] placeholder:text-[#A8C2C0] focus-visible:ring-[#176F66] shadow-sm"
               />
             </div>
@@ -102,11 +126,24 @@ function LoginPage() {
               </Label>
               <Input
                 id="password"
+                name="password"
                 type="password"
-                defaultValue="clinician2026"
+                autoComplete="current-password"
+                value={password}
+                onChange={(e) => {
+                  setPassword(e.target.value);
+                  setError(null);
+                }}
+                required
                 className="h-10 bg-white border-[#D8E2E1] text-[#01292D] placeholder:text-[#A8C2C0] focus-visible:ring-[#176F66] shadow-sm"
               />
             </div>
+
+            {error && (
+              <p role="alert" className="text-sm text-red-700">
+                {error}
+              </p>
+            )}
 
             <Button 
               type="submit" 
@@ -118,7 +155,9 @@ function LoginPage() {
 
           <div className="mt-8 flex items-center justify-center gap-2 text-sm text-[#5B7573]">
             <Lock className="size-4 opacity-70" />
-            <span>Doctors have read-only access to patient records.</span>
+            <span className="text-center">
+              Demo: {DEMO_CREDENTIALS.email} · {DEMO_CREDENTIALS.password}. Doctors have read-only access to patient records.
+            </span>
           </div>
         </div>
       </section>

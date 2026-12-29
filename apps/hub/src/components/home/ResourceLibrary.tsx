@@ -1,5 +1,6 @@
 import React from "react";
 import { ArrowRight } from "lucide-react";
+import { Link } from "react-router-dom";
 import { RESOURCES } from "../../data/mockData";
 import { SectionHeading } from "../ui/SectionHeading";
 
@@ -12,9 +13,9 @@ export const ResourceLibrary: React.FC = () => {
           {RESOURCES.map((res) => {
             const Icon = res.icon;
             return (
-              <a
+              <Link
                 key={res.title}
-                href="#faq"
+                to="/resources#faq"
                 className="group flex gap-4 rounded-xl bg-paper p-5 ring-1 ring-ink/5 transition-transform hover:-translate-y-1"
               >
                 <div className="grid size-10 shrink-0 place-items-center rounded-lg bg-accent/15 text-accent">
@@ -27,7 +28,7 @@ export const ResourceLibrary: React.FC = () => {
                     Explore <ArrowRight className="size-3" />
                   </span>
                 </div>
-              </a>
+              </Link>
             );
           })}
         </div>

@@ -19,13 +19,14 @@ export const FinalCTA: React.FC<Props> = ({ onOpenPortal }) => {
           </p>
           <div className="mt-7 flex flex-wrap gap-3">
             <button
+              type="button"
               className="rounded-md bg-ink px-4 py-2 text-xs font-semibold text-paper hover:bg-ink-2 transition-colors inline-flex items-center gap-2"
               onClick={onOpenPortal}
             >
               Open the portal <ArrowRight className="size-3.5" />
             </button>
             <a
-              href="#start"
+              href="#tree"
               className="rounded-md px-3 py-2 text-xs font-medium text-paper/90 hover:bg-black/10 hover:text-paper transition-colors inline-flex items-center gap-1.5"
             >
               <ArrowDown className="size-3.5" /> Back to Start Here

@@ -1,5 +1,6 @@
 import React, { useState } from "react";
 import { Activity, ArrowRight, CheckCircle, FileText, Microscope, Stethoscope } from "lucide-react";
+import { Link } from "react-router-dom";
 
 interface StepDetail {
   step: string;
@@ -108,8 +109,10 @@ export const SymptomsDiagnosisFlow: React.FC = () => {
             return (
               <button
                 key={s.step}
+                type="button"
+                aria-pressed={isActive}
                 onClick={() => setActiveStep(idx)}
-                className={`p-3 text-left rounded-lg transition-all border ${
+                className={`p-3 text-left rounded-lg transition-all border focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-2 focus-visible:ring-offset-2 focus-visible:ring-offset-ink ${
                   isActive
                     ? "bg-ink-2 border-accent-2 shadow-sm ring-1 ring-accent-2"
                     : "bg-transparent border-transparent hover:bg-paper/5 text-paper/60"
@@ -185,12 +188,12 @@ export const SymptomsDiagnosisFlow: React.FC = () => {
               <p className="mt-1 text-xs text-ink/70 leading-relaxed">
                 Once diagnostic staging is complete, gastroenterologists establish step-up or top-down biological maintenance.
               </p>
-              <a
-                href="#treatment"
+              <Link
+                to="/management#treatment-overview"
                 className="mt-4 inline-flex items-center gap-1.5 text-xs font-semibold text-accent hover:text-ink transition-colors"
               >
                 Jump to Treatment & Management <ArrowRight className="size-3" />
-              </a>
+              </Link>
             </div>
           </div>
 

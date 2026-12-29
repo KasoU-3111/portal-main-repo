@@ -50,8 +50,8 @@ const ROLE_CONFIGS: Record<RoleKey, RoleConfig> = {
     title: "Physician & Specialist Gateway",
     subtitle: "Access patient clinical records, review longitudinal labs, and submit change requests.",
     icon: Stethoscope,
-    demoEmail: "dr.mehta@meridian.health",
-    demoPass: "clinician2026",
+    demoEmail: "doctor@meridian.health",
+    demoPass: "prototype",
     targetUrl: PORTAL_URLS.doctor,
     accentClass: "text-teal-600 bg-teal-500/10 border-teal-500/30",
     activeTabClass: "bg-teal-600 text-white shadow-sm",
@@ -68,8 +68,8 @@ const ROLE_CONFIGS: Record<RoleKey, RoleConfig> = {
     title: "Patient Care Dashboard",
     subtitle: "Track your symptoms, view treatment plans, appointments, and care team notes.",
     icon: User,
-    demoEmail: "aarav.sharma@meridian.health",
-    demoPass: "patient123",
+    demoEmail: "patient@meridian.health",
+    demoPass: "prototype",
     targetUrl: PORTAL_URLS.patient,
     accentClass: "text-sky-600 bg-sky-500/10 border-sky-500/30",
     activeTabClass: "bg-sky-600 text-white shadow-sm",
@@ -144,8 +144,9 @@ export const LoginPage: React.FC = () => {
               <button
                 key={key}
                 type="button"
+                aria-pressed={isActive}
                 onClick={() => setActiveRole(key)}
-                className={`flex-1 flex items-center justify-center gap-2 py-3 px-3 rounded-xl text-xs font-bold transition-all cursor-pointer ${
+                className={`flex-1 flex items-center justify-center gap-2 py-3 px-3 rounded-xl text-xs font-bold transition-all cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 ${
                   isActive
                     ? roleItem.activeTabClass
                     : "text-ink/60 hover:text-ink hover:bg-paper-2"

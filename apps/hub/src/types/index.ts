@@ -20,6 +20,7 @@ export interface ResearchItem {
   title: string;
   description: string;
   date: string;
+  href: string;
 }
 
 export interface SpecialistItem {
@@ -41,4 +42,13 @@ export interface InsightArticle {
   title: string;
   description: string;
   readTime: string;
+  href: string;
+}
+
+export interface Article {
+  title: string;
+  category: string;
+  readTime: string;
+  date: string;
+  content: string;
 }

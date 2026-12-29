@@ -69,8 +69,10 @@ export const ScenarioExplorer: React.FC = () => {
           {SCENARIOS.map((item) => (
             <button
               key={item.id}
+              type="button"
+              aria-pressed={activeId === item.id}
               onClick={() => setActiveId(item.id)}
-              className={`px-5 py-2.5 text-xs font-semibold rounded-lg transition-all cursor-pointer flex items-center gap-2 ${
+              className={`px-5 py-2.5 text-xs font-semibold rounded-lg transition-all cursor-pointer flex items-center gap-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 ${
                 activeId === item.id
                   ? "bg-ink text-paper shadow-sm"
                   : "bg-paper-2 text-ink/70 hover:text-ink hover:bg-line/60 border border-line"

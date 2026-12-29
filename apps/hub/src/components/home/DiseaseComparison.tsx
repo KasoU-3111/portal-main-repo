@@ -1,4 +1,5 @@
 import React, { useState } from "react";
+import { Link } from "react-router-dom";
 import { ArrowRight, CheckCircle2, Layers, MapPin, Microscope, ShieldAlert } from "lucide-react";
 
 interface PathologyDetail {
@@ -73,8 +74,10 @@ export const DiseaseComparison: React.FC = () => {
           {/* Interactive Toggle Switch */}
           <div className="inline-flex rounded-lg bg-paper p-1.5 ring-1 ring-ink/10">
             <button
+              type="button"
+              aria-pressed={activeTab === "crohns"}
               onClick={() => setActiveTab("crohns")}
-              className={`px-5 py-2 text-xs font-semibold rounded-md transition-all ${
+              className={`px-5 py-2 text-xs font-semibold rounded-md transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 ${
                 activeTab === "crohns"
                   ? "bg-ink text-paper shadow-sm"
                   : "text-ink/60 hover:text-ink"
@@ -83,8 +86,10 @@ export const DiseaseComparison: React.FC = () => {
               Crohn's Disease
             </button>
             <button
+              type="button"
+              aria-pressed={activeTab === "colitis"}
               onClick={() => setActiveTab("colitis")}
-              className={`px-5 py-2 text-xs font-semibold rounded-md transition-all ${
+              className={`px-5 py-2 text-xs font-semibold rounded-md transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 ${
                 activeTab === "colitis"
                   ? "bg-ink text-paper shadow-sm"
                   : "text-ink/60 hover:text-ink"
@@ -185,9 +190,9 @@ export const DiseaseComparison: React.FC = () => {
               </p>
               <div className="mt-6 pt-4 border-t border-white/10 flex items-center justify-between text-xs">
                 <span className="text-mist">Clinical Guidance</span>
-                <a href="#treatment" className="text-accent-2 hover:underline inline-flex items-center gap-1 font-medium">
+                <Link to="/management#treatment-overview" className="text-accent-2 hover:underline inline-flex items-center gap-1 font-medium">
                   Review Therapies <ArrowRight className="size-3" />
-                </a>
+                </Link>
               </div>
             </div>
 

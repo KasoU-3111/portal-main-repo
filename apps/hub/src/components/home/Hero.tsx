@@ -1,5 +1,6 @@
 import React from "react";
 import { ArrowRight, Stethoscope } from "lucide-react";
+import { Link } from "react-router-dom";
 import { KnowledgeMap } from "./KnowledgeMap";
 
 export const Hero: React.FC = () => {
@@ -18,17 +19,17 @@ export const Hero: React.FC = () => {
           </p>
           <div className="mt-7 flex flex-wrap items-center gap-3">
             <a
-              href="#start"
+              href="#tree"
               className="inline-flex items-center gap-2 rounded-md bg-accent px-4 py-2.5 text-xs font-semibold text-paper hover:bg-accent-2 hover:text-ink transition-colors ring-1 ring-accent/40"
             >
               Start Exploring IBD <ArrowRight className="size-3.5" />
             </a>
-            <a
-              href="#research"
+            <Link
+              to="/research"
               className="inline-flex items-center gap-2 rounded-md px-3.5 py-2.5 text-xs font-medium text-paper/80 hover:bg-paper/10 hover:text-paper transition-colors"
             >
               <Stethoscope className="size-3.5" /> Explore Latest Research
-            </a>
+            </Link>
           </div>
         </div>
 
